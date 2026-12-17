@@ -178,7 +178,7 @@ function tcalc(){
 const r2=x=>Math.round(x*100)/100;
 function twBar(R){
   return `<div class="bar"><span class="tt">${esc(L('نموذج تجريبي لتقييم الأداء','Trial performance appraisal'))}</span><span class="pc" id="twpc">${r2(R.T)}%</span><span class="bd" id="twbd" style="background:${R.band[2]}">${esc(ui==='ar'?R.band[1]:R.band[0])}</span>`+
-   (twView==='form'?`<button class="b pr" id="twgen">${esc(L('إصدار النموذج الكامل','Issue full form'))}</button>`:`<button class="b" id="twback">${esc(L('رجوع للتعديل','Back to edit'))}</button><button class="b pr" id="twdl" hidden>${esc(L('تنزيل النموذج (HTML)','Download form (HTML)'))}</button>`)+
+   (twView==='form'?`<button class="b pr" id="twgen">${esc(L('إصدار النموذج الكامل','Issue full form'))}</button>`:`<button class="b" id="twback">${esc(L('رجوع للتعديل','Back to edit'))}</button><button class="b pr" id="twdl" hidden>${esc(L('تنزيل النموذج (Word)','Download form (Word)'))}</button>`)+
    `<button class="b" id="twx" aria-label="${esc(L('إغلاق','Close'))}">✕</button></div>`;
 }
 function defRefl(){return ui==='ar'?'الأهداف والنتائج:\nأبرز إنجاز (الموقف، الإجراء، النتيجة):\nنقاط القوة:\nالتحديات والدروس:\nالإسهام في الفريق والمعهد:\nالتطوير وأهداف العام القادم:':'Goals & results:\nKey achievement (situation, action, result):\nStrengths:\nChallenges & lessons:\nContribution to team & institute:\nDevelopment & next year:'}
@@ -241,12 +241,35 @@ ${TS.obj.map((o,i)=>`<tr><td dir="auto">${esc(o[0])}</td><td class="c">${esc(o[1
 <table><tr><td colspan="2" class="h">Part – Six: Employee's Comments</td></tr><tr><td colspan="2" dir="auto">${nl(TS.emp)||'&nbsp;'}<br><br>${TS.agree?'☑ I agree with this appraisal &nbsp; ☐ I disagree':'☐ I agree with this appraisal &nbsp; ☑ I disagree'}</td></tr><tr><td class="lab">Date and Signature</td><td></td></tr></table></div>`;
 }
 const PFCSS='.pf{font-family:Cambria,Georgia,serif;color:#111;font-size:14px;direction:ltr;text-align:left}.pf table{width:100%;border-collapse:collapse;margin-bottom:12px}.pf td,.pf th{border:1px solid #111;padding:5px 7px;vertical-align:top;font-weight:400;text-align:left}.pf th{color:#111;font-size:13px;font-weight:700}.pf .c{text-align:center}.pf .b td,.pf .b{font-weight:700}.pf .h{background:#ececec;font-size:15px}.pf .bl{background:#dce6f1}.pf .gr{background:#e2efda}.pf .lab{width:190px;background:#f4f4f4;font-weight:700}.pf .row2{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}@media print{.pf table{page-break-inside:avoid}}';
+let TPL=null;
+function loadJSZip(){return window.JSZip?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+async function buildDocx(){
+  await loadJSZip();
+  if(!TPL)TPL=await (await fetch('form-template.json')).json();
+  const R=tcalc(),n=R.ks.length,P=DEPTS[TS.dept].p.find(x=>x[0]===TS.pos);
+  const X=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'</w:t><w:br/><w:t xml:space="preserve">');
+  const V={NAME:TS.name,ID:TS.id,DEPT:DEPTS[TS.dept].n[1],TITLE:P?P[2]:TS.pos,CLASS:TS.cls,FROM:TS.from,TO:TS.to,YRS:TS.yrs,
+    CCT:R.cc,CRT:R.cr,JCT:R.jc,JRT:R.jr,OWT:R.wt+'%',OPT:r2(R.pt),REFL:TS.refl,EV:TS.ev,DEV:TS.dev,EVDATE:'',EMPDATE:'',
+    EMP:(TS.emp?TS.emp+'\n\n':'')+(TS.agree?'☑ I agree with this appraisal     ☐ I disagree':'☐ I agree with this appraisal     ☑ I disagree'),
+    A:r2(R.A),B:r2(R.B),C:r2(R.C),T:r2(R.T)+'%'};
+  CORE.forEach((c,i)=>{V['C'+(i+1)+'C']=TS.core[i][0];V['C'+(i+1)+'R']=TS.core[i][1]});
+  for(let i=0;i<16;i++){const k=R.ks[i];V['J'+(i+1)+'N']=k?COMP[k].n[1]:'';V['J'+(i+1)+'C']=k?TS.job[k][0]:'';V['J'+(i+1)+'R']=k?TS.job[k][1]:''}
+  TS.obj.forEach((o,i)=>{const q='O'+(i+1);V[q+'N']=o[0];V[q+'W']=o[1]+'%';V[q+'M']=o[2];V[q+'A']=o[3]+'%';V[q+'P']=r2(R.pts[i])});
+  ['Significantly Exceeds Expectations','Exceeds Expectations','Meets Expectations','Needs Improvement','Unsatisfactory'].forEach((b,i)=>V['X'+(i+1)]=b===R.band[0]?'X':'');
+  let x=TPL['word/document.xml'];
+  x=x.replace(/<w:tr[ >][\s\S]*?<\/w:tr>/g,m=>{const k=m.match(/\{\{J(\d+)N\}\}/);return k&&+k[1]>Math.max(n,7)?'':m});
+  x=x.replace(/<w:t>(?=[^<]*\{\{)/g,'<w:t xml:space="preserve">');
+  x=x.replace(/\{\{([A-Z0-9]+)\}\}/g,(m,k)=>X(V[k]));
+  const zip=new JSZip();
+  for(const f in TPL){const v=TPL[f];if(f==='word/document.xml')zip.file(f,x);else if(typeof v==='string')zip.file(f,v);else zip.file(f,v.b64,{base64:true})}
+  return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
 function twRender(){
   if(twView==='form'){tw.innerHTML='<div class="box">'+twForm()+'</div>'}
   else{tw.innerHTML='<div class="box">'+twBar(tcalc())+`<div class="doc">${formDoc()}<p class="msg" id="twmsg"></p></div></div>`;
-    (async()=>{try{const d=(window.claude&&window.claude.use)?await window.claude.use('downloads'):{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return{status:'saved'}}};const b=document.getElementById('twdl');if(d&&b){b.hidden=false;b.onclick=async()=>{const m=document.getElementById('twmsg');
-      const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PMS appraisal - '+esc(TS.name)+'</title></head><body>'+formDoc()+'</body></html>';
-      try{await d.save({filename:'PMS-appraisal-'+(TS.name||'employee').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.html',data:html});m.textContent=L('تم حفظ الملف. افتحه في المتصفح واطبعه أو احفظه PDF.','Saved. Open it in your browser to print or save as PDF.')}
+    (async()=>{try{const d=(window.claude&&window.claude.use)?await window.claude.use('downloads'):{save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return{status:'saved'}}};const b=document.getElementById('twdl');if(d&&b){b.hidden=false;b.onclick=async()=>{const m=document.getElementById('twmsg');m.textContent=L('جارٍ تجهيز ملف الوورد…','Preparing the Word file…');
+      let blob;try{blob=await buildDocx()}catch(e){m.textContent=L('تعذّر تجهيز الملف.','Could not build the file.');return}
+      try{await d.save({filename:'PMS-appraisal-'+(TS.name||'employee').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.docx',data:blob});m.textContent=L('تم حفظ ملف الوورد بنفس تنسيق النموذج.','Word file saved in the form’s original layout.')}
       catch(e){m.textContent=e&&e.code==='declined'?L('لم يتم الحفظ.','Not saved.'):L('تعذّر التنزيل هنا.','Download is not available here.')}}}}catch(e){}})();}
   bindTw();
 }
