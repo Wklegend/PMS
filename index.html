@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نظام إدارة الأداء PMS</title>
-<meta name="claude:search" content="عرض تعريفي متحرك بهوية معهد الرياض للتقنية عن نظام إدارة الأداء PMS يشرح أجزاء نموذج تقييم أداء الموظف، والكفاءات والأهداف ومؤشرات الأداء، وطريقة حساب النسبة وفئات الأداء، وخطوات التقييم الذاتي. يتنقل المشاهد بين أحد عشر مشهداً بأزرار تشغيل وتقديم، مع اختيار التشغيل التلقائي أو التوقف بعد كل شريحة، وبجانب كل مشهد لقطة من النموذج الأصلي يمكن تكبيرها، ويمكن ترجمة شرائح العرض إلى الإنجليزية بزر اللغة، وفي مشهد الأجزاء الستة يعرض الضغط على كل جزء تفاصيله وصورته، وفي مشهد الكفاءات يعرض الضغط على كل كفاءة أساسية أو وظيفية تعريفها ومستوياتها ومعاييرها، وحاسبة تحوّل النقاط إلى نسبة أداء، وشريحة أخيرة يعبّئ فيها المستخدم نموذجاً تجريبياً ويُصدر نموذج PMS كاملاً، مع اختيار القسم والوظيفة: الأكاديمية أو شؤون المتدربين أو العمليات أو المالية أو تطوير الأعمال، وفي مشهد التأمل الذاتي أمثلة صياغة لمدرب ولرئيس قسم التدريب التقني ولموظف إداري. تصميم فاتح بشعار المعهد وألوانه الأزرق والأخضر، يشبه شرائح عرض أو فيديو توضيحي.">
+<meta name="claude:search" content="عرض تعريفي متحرك بهوية معهد الرياض للتقنية عن نظام إدارة الأداء PMS يشرح أجزاء نموذج تقييم أداء الموظف، والكفاءات والأهداف ومؤشرات الأداء، وطريقة حساب النسبة وفئات الأداء، وخطوات التقييم الذاتي. يتنقل المشاهد بين أحد عشر مشهداً بأزرار تشغيل وتقديم، مع اختيار التشغيل التلقائي أو التوقف بعد كل شريحة، وبجانب كل مشهد لقطة من النموذج الأصلي يمكن تكبيرها، ويمكن ترجمة شرائح العرض إلى الإنجليزية بزر اللغة، وفي مشهد الأجزاء الستة يعرض الضغط على كل جزء تفاصيله وصورته، وفي مشهد الكفاءات يعرض الضغط على كل كفاءة أساسية أو وظيفية تعريفها ومستوياتها ومعاييرها، وحاسبة تحوّل النقاط إلى نسبة أداء، وشريحة أخيرة يعبّئ فيها المستخدم نموذجاً تجريبياً ويُصدر نموذج PMS كاملاً ويحمّله ملف وورد، مع اختيار القسم والوظيفة: الأكاديمية أو شؤون المتدربين أو العمليات أو المالية أو تطوير الأعمال، وفي مشهد التأمل الذاتي أمثلة صياغة لمدرب ولرئيس قسم التدريب التقني ولموظف إداري. تصميم فاتح بشعار المعهد وألوانه الأزرق والأخضر، يشبه شرائح عرض أو فيديو توضيحي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,11 +17,11 @@
 
 <section class="scene" id="s1"><div class="main">
   <div class="badge a" data-t=".2">دليل تعريفي للموظف</div>
-  <h1 class="a" data-t=".5">نظام إدارة الأداء</h1>
-  <div class="en a" data-t=".9">PMS · Performance Management System</div>
+  <h1 class="a" data-t=".5">نظام إدارة الأداء <span dir="ltr">(PMS)</span></h1>
   <div class="bar a" data-t="1.3" data-k="grow"></div>
   <div class="sub a" data-t="1.7">ما هو؟ كيف يتم التقييم؟ وكيف <span class="hl">تقيّم نفسك</span>؟</div>
-</div></section>
+</div>
+<div class="hero a" data-t="1.0"><img src="img/logo.png" alt="معهد الرياض للتقنية"></div></section>
 
 <section class="scene" id="s2"><div class="main">
   <div class="kicker a" data-t=".2">ما هو PMS؟</div>
@@ -52,11 +51,12 @@
 <section class="scene" id="s4"><div class="main">
   <div class="kicker a" data-t=".2">الجزء الثاني: الكفاءات</div>
   <h2 class="a" data-t=".4">كيف تؤدي عملك؟</h2>
+  <div class="pick a" data-t=".8"><span class="pl"></span><div class="deps"><button data-d="acad" class="sel"></button><button data-d="ta"></button><button data-d="ops"></button><button data-d="fin"></button><button data-d="bd"></button><label class="psel"><select id="jpos"></select></label></div></div>
   <div class="cols">
-    <div class="card a" data-t="1.0"><h3 class="tl">الكفاءات الأساسية</h3><span class="meta">مشتركة لجميع الموظفين · 7 كفاءات</span>
+    <div class="card a" data-t="1.0"><h3 class="tl">الكفاءات الأساسية</h3><span class="meta cmeta"></span>
       <div class="chips"><span class="chip ck" role="button" tabindex="0" data-c="القيادة">القيادة</span><span class="chip ck" role="button" tabindex="0" data-c="العمل الجماعي">العمل الجماعي</span><span class="chip ck" role="button" tabindex="0" data-c="الابتكار">الابتكار</span><span class="chip ck" role="button" tabindex="0" data-c="التركيز على النتائج">التركيز على النتائج</span><span class="chip ck" role="button" tabindex="0" data-c="التعلم والتطوير المستمر">التعلم والتطوير المستمر</span><span class="chip ck" role="button" tabindex="0" data-c="التواصل">التواصل</span><span class="chip ck" role="button" tabindex="0" data-c="التركيز على العميل">التركيز على العميل</span></div></div>
-    <div class="card a" data-t="2.0"><h3 class="hl">الكفاءات الوظيفية</h3><span class="meta jmeta">حسب الوصف الوظيفي (مثال: مدرب) · 4 كفاءات</span>
-      <div class="deps"><button data-d="acad" class="sel"></button><button data-d="ta"></button><button data-d="ops"></button><button data-d="fin"></button><button data-d="bd"></button><label class="psel"><span class="plab"></span><select id="jpos"></select></label></div><div class="chips jchips"></div></div>
+    <div class="card a" data-t="2.0"><h3 class="hl">الكفاءات الوظيفية</h3><span class="meta jmeta"></span>
+      <div class="chips jchips"></div></div>
   </div>
   <div class="scale a" data-t="3.4">
     <span>كل كفاءة على مقياس</span>
@@ -207,7 +207,7 @@
   <button id="prev">→</button>
   <button id="play"><span id="pi">⏸</span></button>
   <button id="next">←</button>
-  <div id="dots"></div>
+  <div id="dots" aria-hidden="true"></div>
   <button id="ui" class="uib"></button>
   <button id="mode" aria-pressed="false"></button>
   <button id="replay"></button>
@@ -215,7 +215,6 @@
 </div>
 <div id="tw" role="dialog" aria-modal="true"></div>
 <div id="lb" role="dialog"><p id="lbp"></p><img id="lbimg" alt=""></div>
-
 
 <script src="script.js"></script>
 </body>
