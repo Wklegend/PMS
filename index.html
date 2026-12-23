@@ -7,7 +7,7 @@
 <meta name="claude:search" content="عرض تعريفي متحرك بهوية معهد الرياض للتقنية عن نظام إدارة الأداء PMS يشرح أجزاء نموذج تقييم أداء الموظف، والكفاءات والأهداف ومؤشرات الأداء، وطريقة حساب النسبة وفئات الأداء، وخطوات التقييم الذاتي. يتنقل المشاهد بين أحد عشر مشهداً بأزرار تشغيل وتقديم، مع اختيار التشغيل التلقائي أو التوقف بعد كل شريحة، وبجانب كل مشهد لقطة من النموذج الأصلي يمكن تكبيرها، ويمكن ترجمة شرائح العرض إلى الإنجليزية بزر اللغة، وفي مشهد الأجزاء الستة يعرض الضغط على كل جزء تفاصيله وصورته، وفي مشهد الكفاءات يعرض الضغط على كل كفاءة أساسية أو وظيفية تعريفها ومستوياتها ومعاييرها، وحاسبة تحوّل النقاط إلى نسبة أداء، وشريحة أخيرة يعبّئ فيها المستخدم نموذجاً تجريبياً ويُصدر نموذج PMS كاملاً ويحمّله ملف وورد، مع اختيار القسم والوظيفة: الأكاديمية أو شؤون المتدربين أو العمليات أو المالية أو تطوير الأعمال، وفي مشهد التأمل الذاتي أمثلة صياغة لمدرب ولرئيس قسم التدريب التقني ولموظف إداري. تصميم فاتح بشعار المعهد وألوانه الأزرق والأخضر، يشبه شرائح عرض أو فيديو توضيحي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -17,20 +17,23 @@
 
 <section class="scene" id="s1"><div class="main">
   <div class="badge a" data-t=".2">دليل تعريفي للموظف</div>
-  <h1 class="a" data-t=".5">نظام إدارة الأداء <span dir="ltr">(PMS)</span></h1>
+  <h1 class="a" data-t=".5" data-k="morphx">نظام إدارة الأداء <span dir="ltr">(PMS)</span></h1>
   <div class="bar a" data-t="1.3" data-k="grow"></div>
   <div class="sub a" data-t="1.7">ما هو؟ كيف يتم التقييم؟ وكيف <span class="hl">تقيّم نفسك</span>؟</div>
+  <p class="intro a" data-t="2.4">نظام إدارة الأداء منهجيةٌ متكاملة لتحديد أهداف الموظف وكفاءاته وقياسها وتطويرها وفق معايير واضحة؛ إذ يُقيَّم الأداء تقييماً سنوياً، ويُتابَع خلال العام بمراجعات ربع سنوية، بما يُمكّن كل موظف من بلوغ أفضل إمكاناته، ويُسهم في تحقيق الأهداف الاستراتيجية للمعهد. شعارنا: <b class="hl">«لا نكتفي ببلوغ الهدف، بل نسعى إلى التميّز»</b>.</p>
 </div>
-<div class="hero a" data-t="1.0"><img src="img/logo.png" alt="معهد الرياض للتقنية"></div></section>
+<div class="hero a" data-t="1.0"><div class="minis" aria-hidden="true"><span class="mini m0"><img src="img/part1.jpg" alt=""></span><span class="mini m1"><img src="img/part2s.jpg" alt=""></span><span class="mini m2"><img src="img/part3b.jpg" alt=""></span><span class="mini m3"><img src="img/rate2.jpg" alt=""></span><span class="mini m4"><img src="img/part5b.jpg" alt=""></span><span class="mini m5"><img src="img/part6b.jpg" alt=""></span></div><span class="mw mw1"><img src="img/logo.png" alt="معهد الرياض للتقنية"></span><span class="mw mw2 a" data-t="1.3" data-k="morph"><svg class="pmsico" viewBox="0 0 420 340" role="img" aria-label="Performance appraisal"><defs><linearGradient id="pg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b5a9a"/><stop offset="1" stop-color="#6c85b6"/></linearGradient><linearGradient id="pg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f9a37"/><stop offset="1" stop-color="#7cc46f"/></linearGradient></defs><rect x="70" y="40" width="230" height="280" rx="22" fill="#fff" stroke="#dde4ee" stroke-width="4"/><rect x="140" y="22" width="90" height="38" rx="12" fill="#1d2f55"/><circle cx="185" cy="41" r="7" fill="#fff"/><g stroke="#dde4ee" stroke-width="3"><line x1="100" y1="250" x2="270" y2="250"/><line x1="100" y1="200" x2="270" y2="200"/><line x1="100" y1="150" x2="270" y2="150"/></g><rect x="108" y="200" width="30" height="50" rx="6" fill="url(#pg1)"/><rect x="152" y="170" width="30" height="80" rx="6" fill="url(#pg1)"/><rect x="196" y="135" width="30" height="115" rx="6" fill="url(#pg2)"/><rect x="240" y="100" width="30" height="150" rx="6" fill="url(#pg2)"/><polyline points="112,180 160,150 205,118 262,76" fill="none" stroke="#3f9a37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polygon points="248,66 282,62 270,94" fill="#3f9a37"/><g fill="#a8a86c"><path d="M110 282l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z"/><path d="M150 282l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z"/><path d="M190 282l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z"/><path d="M230 282l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z"/></g><path d="M270 282l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z" fill="none" stroke="#a8a86c" stroke-width="3"/><circle cx="330" cy="230" r="58" fill="#fff" stroke="#3f9a37" stroke-width="6"/><circle cx="330" cy="230" r="44" fill="#eaf5e8"/><polyline points="306,231 324,249 356,212" fill="none" stroke="#3f9a37" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(360 70)"><circle r="34" fill="#3b5a9a"/><circle r="22" fill="none" stroke="#fff" stroke-width="5"/><circle r="9" fill="#fff"/></g></svg></span></div></section>
 
 <section class="scene" id="s2"><div class="main">
-  <div class="kicker a" data-t=".2">ما هو PMS؟</div>
-  <h2 class="a" data-t=".4">إطار سنوي يربط أداءك بأهداف المعهد</h2>
-  <p class="lead a" data-t=".9">يقيس <span class="hl">ماذا أنجزت</span> عبر الأهداف ومؤشرات الأداء، و<span class="tl">كيف أنجزته</span> عبر الكفاءات، في دورة تقييم تمتد من يناير إلى ديسمبر.</p>
-  <div class="flow">
-    <div class="card a" data-t="2.2"><div class="ic" style="background:rgba(59,90,154,.12);color:var(--gold)">١</div><h3>التخطيط</h3><p>تحديد الأهداف وأوزانها ومعايير قياسها</p></div>
-    <div class="card a" data-t="2.9"><div class="ic" style="background:rgba(89,184,79,.15);color:var(--teal)">٢</div><h3>المتابعة</h3><p>قياس الإنجاز من لوحات المؤشرات طوال العام</p></div>
-    <div class="card a" data-t="3.6"><div class="ic" style="background:rgba(108,133,182,.15);color:var(--blue)">٣</div><h3>التقييم والتطوير</h3><p>تقييم ذاتي، ثم تقييم المدير، ثم خطة تطوير</p></div>
+  <div class="kicker a" data-t=".2">وضع الأهداف والخطة السنوية</div>
+  <h2 class="a" data-t=".4">دورة سنوية من يناير إلى ديسمبر</h2>
+  <p class="lead a" data-t=".9">يُقيَّم أداؤك تقييماً نهائياً مرة واحدة في ديسمبر، ويُتابَع خلال العام بمراجعة كل ثلاثة أشهر.</p>
+  <div class="tline"><div class="track a" data-t="1.2"></div><div class="ms mg a" data-t="1.40"><span class="dot"></span><b>يناير</b><span>تحديد الأهداف</span></div><div class="ms mq a" data-t="1.85"><span class="dot"></span><b>مارس</b><span>مراجعة الربع الأول</span></div><div class="ms mq a" data-t="2.30"><span class="dot"></span><b>يونيو</b><span>مراجعة الربع الثاني</span></div><div class="ms mq a" data-t="2.75"><span class="dot"></span><b>سبتمبر</b><span>مراجعة الربع الثالث</span></div><div class="ms ma a" data-t="3.20"><span class="dot"></span><b>ديسمبر</b><span>التقييم السنوي</span></div></div>
+  <div class="qbox a" data-t="3.8"><b>كيف تتم المراجعة الربعية؟</b><span class="qi">يجتمع معك مديرك من أجل:</span><ul class="ql"><li>مناقشة الأهداف ونسبة إنجازها</li><li>تحديد العوائق والدعم المطلوب</li><li>الاتفاق على طرق المتابعة والتقييم</li><li>الاجتماع كل ربع سنة لمراجعة الأداء</li><li>ثم التقييم النهائي في ديسمبر</li></ul><p class="qn">ملاحظة: لا تُعطى درجة نهائية في التقييم الربع سنوي، ولا يُلغى أي هدف أو يُعدَّل إلا بالاجتماع مع المدير المباشر.</p></div>
+  <div class="pillars">
+    <div class="card a" data-t="5.0"><div class="ic" style="background:rgba(59,90,154,.12);color:var(--gold)">١</div><div><h3>الأهداف</h3><p>ماذا أنجزت؟ نقاط مرجّحة من مؤشرات الأداء</p></div></div>
+    <div class="card a" data-t="5.6"><div class="ic" style="background:rgba(89,184,79,.15);color:var(--teal)">٢</div><div><h3>الكفاءات</h3><p>كيف أنجزت؟ الأساسية والوظيفية مقابل المستوى المطلوب</p></div></div>
+    <div class="card a" data-t="6.2"><div class="ic" style="background:rgba(108,133,182,.15);color:var(--blue)">٣</div><div><h3>دور الموظف</h3><p>التأمل الذاتي، والمشاركة في المراجعات، والتعليق على التقييم</p></div></div>
   </div>
 </div></section>
 
@@ -45,135 +48,106 @@
     <div class="card a pc" data-p="4" role="button" tabindex="0" data-t="3.0"><div class="n" style="background:var(--violet)">٥</div><div><h3>تعليقات المقيّم</h3><p>الملاحظات وخطة التطوير المهني</p></div></div>
     <div class="card a pc" data-p="5" role="button" tabindex="0" data-t="3.5"><div class="n" style="background:var(--coral)">٦</div><div><h3>تعليقات الموظف</h3><p>رأيك في التقييم والتوقيع</p></div></div>
   </div>
-  <p class="hint a" data-t="4.2">اضغط على أي جزء لعرض تفاصيله وصورته من النموذج</p>
+</div></section>
+
+<section class="scene" id="s3b"><div class="main">
+  <div class="kicker a" data-t=".2">الجزء الأول: بيانات الموظف</div>
+  <h2 class="a" data-t=".4">من أنت؟ وما فترة تقييمك؟</h2>
+  <div class="parts flds"><div class="card fld a" data-t="1.0"><div class="n" style="background:#7a7c7c">١</div><div><h3>اسم الموظف والرقم الوظيفي</h3><p>كما هي مسجلة في نظام الموارد البشرية</p></div></div><div class="card fld a" data-t="1.4"><div class="n" style="background:#7a7c7c">٢</div><div><h3>القسم والمسمى الوظيفي</h3><p>يحددان الكفاءات الوظيفية المطلوبة منك</p></div></div><div class="card fld a" data-t="1.8"><div class="n" style="background:#7a7c7c">٣</div><div><h3>الفئة الوظيفية</h3><p>تحدد عائلتك الوظيفية وأوزان التقييم</p></div></div><div class="card fld a" data-t="2.2"><div class="n" style="background:#7a7c7c">٤</div><div><h3>فترة التقييم</h3><p>من يناير إلى ديسمبر من العام نفسه</p></div></div><div class="card fld a" data-t="2.6"><div class="n" style="background:#7a7c7c">٥</div><div><h3>سنوات الخدمة</h3><p>في المعهد وفي الوظيفة الحالية</p></div></div><div class="card fld a" data-t="3.0"><div class="n" style="background:#7a7c7c">٦</div><div><h3>الراتب الأساسي</h3><p>يُحال فيه إلى العقد ولا يُكتب في النموذج</p></div></div></div>
+  <p class="bt a" data-t="3.6">تأكد من صحة هذه البيانات في بداية التقييم، فالمسمى والفئة الوظيفية يحددان كفاءاتك المطلوبة وأوزان تقييمك.</p>
 </div></section>
 
 <section class="scene" id="s4"><div class="main">
-  <div class="kicker a" data-t=".2">الجزء الثاني: الكفاءات</div>
+  <div class="kicker a" data-t=".2">الجزء الثاني: الكفاءات (الأساسية - الوظيفية)</div>
   <h2 class="a" data-t=".4">كيف تؤدي عملك؟</h2>
-  <div class="pick a" data-t=".8"><span class="pl"></span><div class="deps"><button data-d="acad" class="sel"></button><button data-d="ta"></button><button data-d="ops"></button><button data-d="fin"></button><button data-d="bd"></button><label class="psel"><select id="jpos"></select></label></div></div>
+  <div class="pick a" data-t=".8"><span class="pl"></span><div class="deps"><button data-d="ed"></button><button data-d="acad" class="sel"></button><button data-d="ta"></button><button data-d="ops"></button><button data-d="fin"></button><button data-d="qa"></button><button data-d="bd"></button><label class="psel"><select id="jpos"></select></label><a id="jdlink" class="jdlink" target="_blank" rel="noopener" hidden></a></div></div>
   <div class="cols">
     <div class="card a" data-t="1.0"><h3 class="tl">الكفاءات الأساسية</h3><span class="meta cmeta"></span>
       <div class="chips"><span class="chip ck" role="button" tabindex="0" data-c="القيادة">القيادة</span><span class="chip ck" role="button" tabindex="0" data-c="العمل الجماعي">العمل الجماعي</span><span class="chip ck" role="button" tabindex="0" data-c="الابتكار">الابتكار</span><span class="chip ck" role="button" tabindex="0" data-c="التركيز على النتائج">التركيز على النتائج</span><span class="chip ck" role="button" tabindex="0" data-c="التعلم والتطوير المستمر">التعلم والتطوير المستمر</span><span class="chip ck" role="button" tabindex="0" data-c="التواصل">التواصل</span><span class="chip ck" role="button" tabindex="0" data-c="التركيز على العميل">التركيز على العميل</span></div></div>
     <div class="card a" data-t="2.0"><h3 class="hl">الكفاءات الوظيفية</h3><span class="meta jmeta"></span>
       <div class="chips jchips"></div></div>
   </div>
-  <div class="scale a" data-t="3.4">
+  <div class="sbox a" data-t="3.4"><div class="sbt">مقياس التقييم</div>
+  <div class="scale">
     <span>كل كفاءة على مقياس</span>
     <div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d" style="border-color:var(--teal)">4</div><div class="d" style="border-color:var(--gold)">5</div>
     <span style="color:var(--mute)">ويُقارن <b class="tl">الحالي</b> بـ<b class="hl">المطلوب</b> للوظيفة</span>
   </div>
-  <p class="hint a" data-t="4.2">اضغط على أي كفاءة لعرض مستوياتها ومعاييرها</p>
+  <p class="hint">اضغط على أي كفاءة لعرض مستوياتها ومعاييرها</p>
+  </div>
 </div></section>
 
 <section class="scene" id="s5"><div class="main">
   <div class="kicker a" data-t=".2">الجزء الثالث: الأهداف</div>
   <h2 class="a" data-t=".4">ماذا أنجزت؟ أهداف موزونة وقابلة للقياس</h2>
-  <div class="obj">
-    <div class="orow a" data-t="1.0"><div><div class="t">رضا المتدربين</div><div class="m"><b class="tg">المستهدف 90% فأكثر</b> · لوحة الاستبيان</div></div><div class="track"><div class="fill a" data-k="bar" data-w="100" data-t="1.3" style="background:var(--teal)"></div></div><div class="w num">15%</div></div>
-    <div class="orow a" data-t="1.6"><div><div class="t">نسبة نجاح المتدربين</div><div class="m"><b class="tg">المستهدف 90% فأكثر</b> · لوحة نسب النجاح</div></div><div class="track"><div class="fill a" data-k="bar" data-w="100" data-t="1.9" style="background:var(--teal)"></div></div><div class="w num">15%</div></div>
-    <div class="orow a" data-t="2.2"><div><div class="t">المهام المكلّف بها</div><div class="m"><b class="tg">المستهدف 100%</b> · إنجاز المهام</div></div><div class="track"><div class="fill a" data-k="bar" data-w="66.7" data-t="2.5" style="background:var(--gold)"></div></div><div class="w num">10%</div></div>
-    <div class="orow a" data-t="2.8"><div><div class="t">الملاحظة الصفية الرسمية</div><div class="m"><b class="tg">المستهدف 4.5 من 5 فأكثر</b> · لوحة الملاحظة</div></div><div class="track"><div class="fill a" data-k="bar" data-w="66.7" data-t="3.1" style="background:var(--gold)"></div></div><div class="w num">10%</div></div>
-  </div>
-  <div class="std a" data-t="4.4">
-    <span class="lbl">مثال على معيار النقاط · المهام المكلّف بها:</span>
-    <span class="pill" style="background:rgba(89,184,79,.16);color:var(--teal)">إنجاز كامل = 10</span>
-    <span class="pill" style="background:rgba(59,90,154,.12);color:var(--gold)">إنجاز جزئي = 5</span>
-    <span class="pill" style="background:rgba(192,87,62,.12);color:var(--coral)">لا إنجاز = 0</span>
-  </div>
-</div></section>
-
-<section class="scene" id="s6"><div class="main">
-  <div class="kicker a" data-t=".2">مؤشرات الأداء الرئيسية KPIs</div>
-  <h2 class="a" data-t=".4">كل مؤشر له سُلّم واضح للنسب</h2>
-  <div class="areas">
-    <div class="card a" data-t="1.0">التخطيط والتقارير</div><div class="card a" data-t="1.2">التطوير المهني</div><div class="card a" data-t="1.4">التدريس</div>
-    <div class="card a" data-t="1.6">التقييم والاختبارات</div><div class="card a" data-t="1.8">دعم المتدربين</div><div class="card a" data-t="2.0">مهام أخرى ذات صلة</div>
-  </div>
-  <div class="ladder">
-    <div class="sm a" data-t="2.6">مثال: متوسط استبيان رضا المتدربين</div>
-    <div class="r a" data-t="3.0"><span class="num">90% – 100%</span><span>←</span><b class="tl num">100%</b></div>
-    <div class="r a" data-t="3.3"><span class="num">80% – 89%</span><span>←</span><b class="num" style="color:var(--blue)">80%</b></div>
-    <div class="r a" data-t="3.6"><span class="num">70% – 79%</span><span>←</span><b class="hl num">60%</b></div>
-    <div class="r a" data-t="3.9"><span>أقل من <span class="num">70%</span></span><span>←</span><b class="num" style="color:var(--coral)">0%</b></div>
-  </div>
+  <div class="pick opick a" data-t=".8"><span class="pl"></span><div class="deps"><button data-od="ed"></button><button data-od="acad"></button><button data-od="ta"></button><button data-od="ops"></button><button data-od="fin"></button><button data-od="qa"></button><button data-od="bd"></button><label class="psel"><select id="opos"></select></label></div></div>
+  <div class="obj a" data-t="1.2" id="objl"></div>
+  <div class="std sbox a" data-t="1.6" id="ostd"></div>
 </div></section>
 
 <section class="scene" id="s7"><div class="main">
-  <div class="kicker a" data-t=".2">كيف تُحسب النتيجة؟</div>
-  <h2 class="a" data-t=".4">ثلاثة مكونات تصنع نسبة أدائك</h2>
+  <div class="kicker a" data-t=".2">الجزء الرابع: نسبة الأداء وفئة الأداء</div>
+  <h2 class="a" data-t=".4">اختر العائلة الوظيفية لترى نسب الأداء وفئاته</h2>
+  <div class="fpick a" data-t=".8"><button data-fam="mg"></button><button data-fam="sp"></button><button data-fam="ca"></button><button data-fam="os"></button></div>
   <div class="fx">
-    <div class="frow a" data-t="1.1"><div class="pct tl num">10%</div><div class="nm">الكفاءات الأساسية</div><div class="eq">الدرجة × 10 ÷ 20</div></div>
-    <div class="frow a" data-t="1.8"><div class="pct hl num">45%</div><div class="nm">الكفاءات الوظيفية</div><div class="eq">الدرجة × 45 ÷ 19</div></div>
-    <div class="frow a" data-t="2.5"><div class="pct num" style="color:var(--blue)">45%</div><div class="nm">الأهداف</div><div class="eq">الدرجة × 45 ÷ 100</div></div>
+    <div class="frow a" data-t="1.1"><div class="pct tl num" id="fwc">15%</div><div class="nm">الكفاءات الأساسية</div><div class="eq"><button class="hw" data-eq="c"></button><span class="eqt" hidden></span></div></div>
+    <div class="frow a" data-t="1.8"><div class="pct hl num" id="fwj">30%</div><div class="nm">الكفاءات الوظيفية</div><div class="eq"><button class="hw" data-eq="j"></button><span class="eqt" hidden></span></div></div>
+    <div class="frow a" data-t="2.5"><div class="pct num" style="color:var(--blue)" id="fwo">55%</div><div class="nm">الأهداف</div><div class="eq"><button class="hw" data-eq="o"></button><span class="eqt" hidden></span></div></div>
   </div>
-  <div class="stack">
-    <div class="a" data-k="flex" data-w="10" data-t="3.6" style="background:var(--teal)">10</div>
-    <div class="a" data-k="flex" data-w="45" data-t="4.0" style="background:var(--gold)">45</div>
-    <div class="a" data-k="flex" data-w="45" data-t="4.4" style="background:var(--blue)">45</div>
-  </div>
-  <p class="lead a" data-t="5.6" style="margin-top:30px;font-size:28px">المقام هو مجموع المستويات المطلوبة، ومجموع المكونات الثلاثة (<span class="hl num">100%</span>) هو نسبة أدائك النهائية.</p>
+  <div class="ptot a" data-t="3.5" id="ptot"></div>
+  <p class="bt a" data-t="3.8">من إجمالي الأوزان أعلاه من 100%، يُصنَّف أداؤك كالتالي:</p>
+  <div class="bnds"><div class="bnd a" data-t="4.2" style="border-top-color:var(--teal)"><b style="color:var(--teal)">يتجاوز التوقعات بشكل كبير</b><span>أعلى من 96%</span></div><div class="bnd a" data-t="4.5" style="border-top-color:var(--blue)"><b style="color:var(--blue)">يتجاوز التوقعات</b><span>من 85% إلى 96%</span></div><div class="bnd a" data-t="4.8" style="border-top-color:var(--gold)"><b style="color:var(--gold)">يلبي التوقعات</b><span>من 70% إلى 84.99%</span></div><div class="bnd a" data-t="5.1" style="border-top-color:var(--coral)"><b style="color:var(--coral)">يحتاج إلى تحسين</b><span>من 50% إلى 69.99%</span></div><div class="bnd a" data-t="5.4" style="border-top-color:#8a4b5a"><b style="color:#8a4b5a">غير مُرضٍ</b><span>أقل من 50%</span></div></div>
 </div></section>
 
-<section class="scene" id="s8"><div class="main">
-  <div class="kicker a" data-t=".2">فئات الأداء</div>
-  <h2 class="a" data-t=".4">النسبة النهائية تحدد فئتك</h2>
-  <div class="bands">
-    <div class="band a" data-t="1.0"><div class="dot" style="background:var(--teal)"></div><div class="nm">يتجاوز التوقعات بشكل كبير</div><div class="rg">أعلى من <span class="num">96%</span></div></div>
-    <div class="band a" data-t="1.5"><div class="dot" style="background:var(--blue)"></div><div class="nm">يتجاوز التوقعات</div><div class="rg num">85% – 96%</div></div>
-    <div class="band a" data-t="2.0"><div class="dot" style="background:var(--gold)"></div><div class="nm">يلبي التوقعات</div><div class="rg num">70% – 84.99%</div></div>
-    <div class="band a" data-t="2.5"><div class="dot" style="background:var(--coral)"></div><div class="nm">يحتاج إلى تحسين</div><div class="rg num">50% – 69.99%</div></div>
-    <div class="band a" data-t="3.0"><div class="dot" style="background:#8a4b5a"></div><div class="nm">غير مُرضٍ</div><div class="rg">أقل من <span class="num">50%</span></div></div>
-  </div>
+<section class="scene" id="s7b"><div class="main">
+  <div class="kicker a" data-t=".2">الجزء الخامس: ملاحظات المقيّم</div>
+  <h2 class="a" data-t=".4">ماذا يرى مديرك في أدائك؟ وكيف ستتطور؟</h2>
+  <div class="parts flds"><div class="card fld a" data-t="1.0"><div class="n" style="background:var(--violet)">١</div><div><h3>ملاحظات المقيّم على أداء العام</h3><p>ملخص بالأرقام لما تحقق مقارنة بالمستهدف</p></div></div><div class="card fld a" data-t="1.4"><div class="n" style="background:var(--violet)">٢</div><div><h3>نقاط القوة وجوانب التطوير</h3><p>أوجه القصور الحالية والإمكانات التي يراها المقيّم</p></div></div><div class="card fld a" data-t="1.8"><div class="n" style="background:var(--violet)">٣</div><div><h3>التطوير المهني للعام القادم</h3><p>دورات مقترحة مرتبطة بفجوات الكفاءات، مع توقيت كل دورة</p></div></div><div class="card fld a" data-t="2.2"><div class="n" style="background:var(--violet)">٤</div><div><h3>المهارات المطلوب تطويرها</h3><p>من المستوى الحالي إلى المستوى المستهدف لكل مهارة</p></div></div><div class="card fld a" data-t="2.6"><div class="n" style="background:var(--violet)">٥</div><div><h3>التاريخ والتوقيع</h3><p>اعتماد المدير المباشر للتقييم</p></div></div></div>
+  <p class="bt a" data-t="3.4">يكتب المدير المباشر هذا الجزء بعد مناقشة التقييم معك، وإذا ظهرت فجوة في أي كفاءة يوصي بدورات أو تدريب لسدّها.</p>
+</div></section>
+
+<section class="scene" id="s7c"><div class="main">
+  <div class="kicker a" data-t=".2">الجزء السادس: تعليقات الموظف</div>
+  <h2 class="a" data-t=".4">صوتك في التقييم: ماذا تقول عن تقييمك؟</h2>
+  <div class="parts flds"><div class="card fld a" data-t="1.0"><div class="n" style="background:var(--coral)">١</div><div><h3>رأيك في التقييم</h3><p>توافق على التقييم أو لا توافق، مع ذكر الأسباب</p></div></div><div class="card fld a" data-t="1.4"><div class="n" style="background:var(--coral)">٢</div><div><h3>الرد على ملاحظات المقيّم</h3><p>لكل ملاحظة إجراء محدد وموعد للتحسين</p></div></div><div class="card fld a" data-t="1.8"><div class="n" style="background:var(--coral)">٣</div><div><h3>خطة التطوير</h3><p>رأيك في الدورات المقترحة وتوقيتها، وما تطلبه من دعم</p></div></div><div class="card fld a" data-t="2.2"><div class="n" style="background:var(--coral)">٤</div><div><h3>التاريخ والتوقيع</h3><p>توقيع الموظف بعد الاطلاع على التقييم</p></div></div></div>
+  <p class="bt a" data-t="3.0">إذا لم توافق على التقييم ولم يُحل الخلاف مع مديرك المباشر، يمكنك التظلّم كتابياً إلى الموارد البشرية خلال 10 أيام عمل من اجتماع مناقشة الأداء، وتردّ عليك الموارد البشرية كتابياً خلال 5 أيام عمل.</p>
 </div></section>
 
 <section class="scene" id="s9"><div class="main">
   <div class="kicker a" data-t=".2">التقييم الذاتي</div>
-  <h2 class="a" data-t=".4">كيف تقيّم نفسك؟ خمس خطوات</h2>
+  <h2 class="a" data-t=".4">كيف تقيّم نفسك؟ سبع خطوات</h2>
   <div class="steps">
-    <div class="card step a" data-t="1.0"><div class="n">١</div><div><h3>قيّم كفاءاتك بصدق</h3><p>ضع مستواك الحالي (1–5) لكل كفاءة وقارنه بالمطلوب، مع مثال واقعي يدعمه.</p></div></div>
-    <div class="card step a" data-t="2.2"><div class="n">٢</div><div><h3>احسب إنجاز أهدافك من مصادرها</h3><p>ارجع إلى لوحات الاستبيان ونسب النجاح والملاحظة الرسمية، وطبّق معيار النقاط.</p></div></div>
-    <div class="card step a" data-t="3.4"><div class="n">٣</div><div><h3>راجع مؤشرات الأداء</h3><p>حدد موقعك في سُلّم كل مؤشر: خطط الدروس، التقارير، الملاحظات، بنك الأسئلة.</p></div></div>
-    <div class="card step a" data-t="4.6"><div class="n">٤</div><div><h3>اكتب تأملك الذاتي</h3><p>اكتب ماذا عملت، وما خطتك، وماذا نُفّذ منها، مدعوماً بالأدلة والأرقام.</p></div></div>
-    <div class="card step a" data-t="5.8"><div class="n">٥</div><div><h3>احسب نسبتك وحدد فئتك</h3><p>طبّق المعادلات، ثم ناقش النتيجة مع مديرك قبل الاعتماد.</p></div></div>
-  </div>
-</div></section>
-
-<section class="scene" id="s10"><div class="main">
-  <div class="kicker a" data-t=".2">صياغة التأمل الذاتي</div>
-  <h2 class="a" data-t=".4">كيف تروي عامك في الجزء الرابع؟</h2>
-  <div class="roles a" data-t="0.8"><button data-r="0" class="sel"></button><button data-r="1"></button><button data-r="2"></button><span class="smpl"></span></div>
-  <div class="refl">
-    <div class="card a" data-t="1.0"><h3>الأهداف والنتائج</h3><p class="g">قارن ما حققته بالمستهدف، بالأرقام.</p><p class="ex"></p></div>
-    <div class="card a" data-t="1.4"><h3>أبرز إنجاز (STAR)</h3><p class="g">الموقف، المهمة، الإجراء، النتيجة.</p><p class="ex"></p></div>
-    <div class="card a" data-t="1.8"><h3>نقاط القوة</h3><p class="g">الكفاءات التي برزت فيها، مع الدليل.</p><p class="ex"></p></div>
-    <div class="card a" data-t="2.2"><h3>التحديات والدروس</h3><p class="g">ما لم يسر كما خططت، وما تعلمته منه.</p><p class="ex"></p></div>
-    <div class="card a" data-t="2.6"><h3>الإسهام في الفريق والمعهد</h3><p class="g">دعمك لزملائك وارتباط عملك بأهداف المعهد.</p><p class="ex"></p></div>
-    <div class="card a" data-t="3.0"><h3>التطوير وأهداف العام القادم</h3><p class="g">ما تحتاج تطويره، وأهدافك، والدعم الذي تطلبه.</p><p class="ex"></p></div>
+    <div class="card step a" data-t="1.0"><div class="n">١</div><div><h3>اجتمع بمديرك في بداية السنة</h3><p>راجعا معاً نموذج التقييم الذي شُرح في الشرائح السابقة.</p></div></div>
+    <div class="card step a" data-t="1.7"><div class="n">٢</div><div><h3>ضع أهدافك بوضوح</h3><p>واتفقا على آلية تقييم كل هدف ومعيار قياسه.</p></div></div>
+    <div class="card step a" data-t="2.4"><div class="n">٣</div><div><h3>احسب إنجازاتك بالأدلة</h3><p>ضع دليلاً على الإنجاز بجانب كل هدف.</p></div></div>
+    <div class="card step a" data-t="3.1"><div class="n">٤</div><div><h3>راجع مؤشرات الأداء لتقييم نفسك</h3><p>قارن ما حققته بسُلّم كل مؤشر، وحدد مستواك بصدق.</p></div></div>
+    <div class="card step a" data-t="3.8"><div class="n">٥</div><div><h3>اكتب تأملك الذاتي وإنجازاتك</h3><p>في نهاية النموذج، مدعوماً بالأدلة والأرقام.</p></div></div>
+    <div class="card step a" data-t="4.5"><div class="n">٦</div><div><h3>أرسل النموذج لمديرك المباشر</h3><p>بعد اكتمال تقييمك الذاتي وأدلته.</p></div></div>
+    <div class="card step a" data-t="5.2"><div class="n">٧</div><div><h3>راجع التقييم مع مديرك</h3><p>ليقيّمك بشكل دوري كل ربع سنة، ثم التقييم النهائي في نهاية السنة.</p></div></div>
   </div>
 </div></section>
 
 <section class="scene" id="s12"><div class="main">
-  <div class="kicker a" data-t=".2">من النقاط إلى النسبة</div>
+  <div class="kicker a" data-t=".2">حاسبة التقييم</div>
   <h2 class="a" data-t=".4">كيف تتحول درجاتك إلى نسبة أداء؟</h2>
   <div class="cv">
     <div class="card cvs a" data-t="1.0"><div class="n">١</div><div><h3>نقاط كل هدف</h3><p>الوزن × نسبة الإنجاز من سُلّم المؤشر</p><p class="ex2">مثال: رضا المتدربين 15% × 91% = 13.65 نقطة</p></div></div>
-    <div class="card cvs a" data-t="1.8"><div class="n">٢</div><div><h3>الكفاءات الأساسية · 10%</h3><p>مجموع التقييم الحالي ÷ مجموع المطلوب × 10</p><p class="ex2">في النموذج: الدرجة × 10 ÷ 20</p></div></div>
-    <div class="card cvs a" data-t="2.6"><div class="n">٣</div><div><h3>الكفاءات الوظيفية · 45%</h3><p>مجموع التقييم الحالي ÷ مجموع المطلوب × 45</p><p class="ex2">في النموذج: الدرجة × 45 ÷ 19</p></div></div>
-    <div class="card cvs a" data-t="3.4"><div class="n">٤</div><div><h3>الأهداف · 45%</h3><p>مجموع نقاط الأهداف ÷ 100 × 45</p><p class="ex2">في النموذج: الدرجة × 45 ÷ 100</p></div></div>
+    <div class="card cvs a" data-t="1.8"><div class="n">٢</div><div><h3>الكفاءات الأساسية · من 10% إلى 20%</h3><p>مجموع التقييم الحالي ÷ مجموع المطلوب × وزن الكفاءات الأساسية</p><p class="ex2">مثال للإشراف والمهنيين: الدرجة × 15 ÷ المطلوب</p></div></div>
+    <div class="card cvs a" data-t="2.6"><div class="n">٣</div><div><h3>الكفاءات الوظيفية · من 15% إلى 55%</h3><p>مجموع التقييم الحالي ÷ مجموع المطلوب × وزن الكفاءات الوظيفية</p><p class="ex2">مثال للإشراف والمهنيين: الدرجة × 30 ÷ المطلوب</p></div></div>
+    <div class="card cvs a" data-t="3.4"><div class="n">٤</div><div><h3>الأهداف · من 25% إلى 65%</h3><p>مجموع نقاط الأهداف ÷ 100 × وزن الأهداف</p><p class="ex2">مثال للإشراف والمهنيين: الدرجة × 55 ÷ 100</p></div></div>
     <div class="card cvs a" data-t="4.2"><div class="n">٥</div><div><h3>النسبة النهائية والفئة</h3><p>اجمع المكونات الثلاثة، ثم طابق الناتج مع جدول فئات الأداء</p></div></div>
   </div>
 </div></section>
 
 <section class="scene" id="s13"><div class="main">
-  <div class="kicker a" data-t=".2">جرّب بنفسك</div>
+  <div class="kicker a" data-t=".2">أنا جاهز، لنبدأ رحلتنا</div>
   <h2 class="a" data-t=".4">عبّئ نموذجاً تجريبياً واحصل على نتيجتك</h2>
   <div class="cv">
     <div class="card cvs a" data-t="1.0"><div class="n">١</div><div><h3>أدخل بياناتك</h3><p>القسم والوظيفة، ثم تقييم الكفاءات ونسب إنجاز الأهداف</p></div></div>
     <div class="card cvs a" data-t="1.6"><div class="n">٢</div><div><h3>شاهد النتيجة فوراً</h3><p>تُحسب نسبة كل مكوّن والنسبة النهائية وفئة الأداء أثناء الإدخال</p></div></div>
     <div class="card cvs a" data-t="2.2"><div class="n">٣</div><div><h3>أصدر النموذج الكامل</h3><p>نموذج PMS بأجزائه الستة جاهز للعرض والتنزيل والطباعة</p></div></div>
   </div>
-  <button class="startbtn a" data-t="2.8" id="tryBtn">ابدأ التجربة</button>
+  <div class="sbrow a" data-t="2.8"><button class="startbtn" id="tryBtn">ابدأ التجربة</button><button class="startbtn sec" id="pvBtn">معاينة نموذج تقييم كامل</button></div>
 </div>
 <div class="trycard a" data-t="1.2">
   <h4>ستحصل على</h4>
@@ -181,41 +155,35 @@
     <li>الجزء الأول: بيانات الموظف</li>
     <li>الجزء الثاني: جدول الكفاءات حسب وظيفتك</li>
     <li>الجزء الثالث: الأهداف ونقاطها</li>
-    <li>الجزء الرابع: نسبة الأداء والتأمل الذاتي</li>
+    <li>الجزء الرابع: نسبة الأداء وفئة الأداء</li>
     <li>الجزء الخامس: تعليقات المقيّم</li>
     <li>الجزء السادس: تعليقات الموظف</li>
+    <li>التأمل الذاتي ورحلة العام</li>
   </ul>
-  <p>البيانات تبقى في متصفحك ولا تُحفظ أو تُرسل لأي جهة.</p>
+  <p>البيانات تبقى في متصفحك ولا تُحفظ أو تُرسل لأي جهة، إلا إذا سجّلت الدخول إلى المنصة بحساب المعهد.</p>
 </div></section>
 
-<section class="scene" id="s11"><div class="main">
-  <div class="kicker a" data-t=".2">بعد التقييم</div>
-  <h2 class="a" data-t=".4" style="margin-bottom:0">الأداء رحلة مستمرة، لا ورقة سنوية</h2>
-  <div class="end">
-    <div class="card a" data-t="1.0">تقييمك الذاتي<span>الأجزاء ٢ – ٤</span></div>
-    <div class="card a" data-t="1.5">تعليقات المقيّم وخطة التطوير<span>الجزء ٥</span></div>
-    <div class="card a" data-t="2.0">تعليقاتك وتوقيعك<span>الجزء ٦</span></div>
-  </div>
-  <p class="lead a" data-t="3.0">احتفظ بأدلتك طوال العام، وتابع لوحات مؤشراتك شهرياً، ليكون تقييمك القادم <span class="tl">أسهل وأدق</span>.</p>
-</div></section>
-
-<div class="foot"><span></span><span id="pg"></span></div>
+<div class="foot" hidden><span></span></div>
 <div class="prog" id="prog"></div>
 </div></div>
 
+<div id="pgbox"><span id="pg"></span></div>
 <div id="ctl">
   <button id="prev">→</button>
   <button id="play"><span id="pi">⏸</span></button>
   <button id="next">←</button>
   <div id="dots" aria-hidden="true"></div>
+  <button id="snd" aria-pressed="true">🔊</button>
+  <button id="jump" aria-haspopup="true">⚡</button>
   <button id="ui" class="uib"></button>
   <button id="mode" aria-pressed="false"></button>
   <button id="replay"></button>
   <button id="fs"></button>
 </div>
+<div id="jm" role="menu" hidden></div>
 <div id="tw" role="dialog" aria-modal="true"></div>
-<div id="lb" role="dialog"><p id="lbp"></p><img id="lbimg" alt=""></div>
+<div id="lb" role="dialog"><p id="lbp"></p><img id="lbimg" alt=""><div id="lbhtml" class="fhtml big" hidden></div></div>
 
-<script src="script.js"></script>
+<script src="script.js"></script><script src="config.js"></script><script src="admin.js"></script>
 </body>
 </html>
