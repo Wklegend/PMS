@@ -63,8 +63,10 @@ const RN={super:['المشرف العام','Super admin'],all:['صلاحية ك�
 
 /* ---------- UI ---------- */
 const ctl=document.getElementById('ctl');if(!ctl)return;
-const gb=document.createElement('button');gb.id='gear';gb.setAttribute('aria-haspopup','true');gb.textContent='⚙';
-const anchor=document.getElementById('jump')||document.getElementById('ui');ctl.insertBefore(gb,anchor);
+const gb=document.createElement('button');gb.id='gear';gb.setAttribute('aria-haspopup','true');
+const ICON='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e8eef7"/><circle cx="12" cy="9.2" r="4" fill="#5f7aa8"/><path d="M4.6 19.2c1.6-3 4.3-4.6 7.4-4.6s5.8 1.6 7.4 4.6A10.9 10.9 0 0 1 12 23a10.9 10.9 0 0 1-7.4-3.8z" fill="#5f7aa8"/></svg>';
+function paintGb(){if(me&&me.pic&&/^https:\/\//.test(me.pic)){gb.innerHTML='';const im=document.createElement('img');im.src=me.pic;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{gb.innerHTML=me&&me.email?'<span class="ini">'+E(me.email[0].toUpperCase())+'</span>':ICON};gb.appendChild(im)}else if(me&&me.email){gb.innerHTML='<span class="ini">'+E(me.email[0].toUpperCase())+'</span>'}else gb.innerHTML=ICON;gb.dataset.tip=me?me.email:LL('تسجيل الدخول','Sign in');gb.removeAttribute('title');gb.setAttribute('aria-label',gb.dataset.tip)}
+const anchor=document.getElementById('jump')||document.getElementById('ui');ctl.insertBefore(gb,anchor);paintGb();
 const menu=document.createElement('div');menu.id='gm';menu.hidden=true;menu.setAttribute('role','menu');document.body.appendChild(menu);
 const dlg=document.createElement('div');dlg.id='adm';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
 dlg.innerHTML='<div class="ab"><button class="ax" aria-label="Close">×</button><div class="ac"></div></div>';document.body.appendChild(dlg);
@@ -74,19 +76,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden){e.stopPropagati
 ['click','keydown','pointerdown'].forEach(t=>dlg.addEventListener(t,e=>e.stopPropagation()));
 function open(html){body.innerHTML=html;dlg.hidden=false;menu.hidden=true}
 function close(){dlg.hidden=true;pending=null}
-gb.title=LL('الإعدادات','Settings');
+
 
 function buildMenu(){
-  const r=role(me&&me.email),it=[];
-  if(me){it.push(`<div class="gh">${E(me.email)}<small>${E(LL(RN[r][0],RN[r][1]))}</small></div>`)}
-  if(!me)it.push(['login','🔐',LL('دخول المشرف / الموظف','Sign in')]);
-  if(r==='super'||r==='all')it.push(['panel','🗂',LL('لوحة المشرف: جميع الموظفين','Admin panel: all staff')]);
-  if(r==='manager')it.push(['panel','👥',LL('فريقي','My team')]);
-  if(r==='employee')it.push(['panel','🪪',LL('بياناتي','My details')]);
-  if(r==='super')it.push(['data','📥',LL('بيانات الموظفين (جوجل شيت)','Staff data (Google Sheet)')]);
-  it.push(['help','💬',LL('طلب مساعدة','Request help')]);
-  if(me)it.push(['logout','↩',LL('تسجيل الخروج','Sign out')]);
-  menu.innerHTML=`<div class="gt">⚙ ${E(LL('الإعدادات','Settings'))}${demo||!C.GOOGLE_CLIENT_ID?`<span class="tb">${E(LL('تجريبي','Trial'))}</span>`:''}</div>`+it.map(x=>typeof x==='string'?x:`<button role="menuitem" data-a="${x[0]}"><span>${x[1]}</span>${E(x[2])}</button>`).join('');
+  const r=role(me&&me.email),it=[],hasPanel=['super','all','manager','employee'].includes(r);
+  if(!me)it.push(['login','🔐',LL('تسجيل الدخول','Sign in')]);
+  else{
+    it.push(`<div class="gh">${me.pic?`<img src="${E(me.pic)}" alt="" referrerpolicy="no-referrer">`:''}<div><b>${E(me.email)}</b><small>${E(LL('الصلاحية: ','Role: ')+LL(RN[r][0],RN[r][1]))}</small></div></div>`);
+    if(hasPanel)it.push(['panel','🗂',LL({super:'لوحة المشرف',all:'جميع الموظفين',manager:'فريقي',employee:'بياناتي'}[r],{super:'Admin panel',all:'All staff',manager:'My team',employee:'My details'}[r])]);
+    it.push(['logout','↩',LL('تسجيل الخروج','Sign out')]);
+  }
+  menu.innerHTML=it.map(x=>typeof x==='string'?x:`<button role="menuitem" data-a="${x[0]}"><span>${x[1]}</span>${E(x[2])}</button>`).join('');
   menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});
 }
 gb.addEventListener('click',e=>{e.stopPropagation();if(menu.hidden){buildMenu();menu.hidden=false;const b=menu.querySelector('button');b&&b.focus()}else menu.hidden=true});
@@ -95,7 +95,7 @@ document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&
 
 function act(a){
   if(a==='login')return login();
-  if(a==='logout'){me=null;put('pms-user',null);try{google.accounts.id.disableAutoSelect()}catch(_){}menu.hidden=true;return}
+  if(a==='logout'){me=null;put('pms-user',null);try{google.accounts.id.disableAutoSelect()}catch(_){}menu.hidden=true;paintGb();return}
   if(a==='panel')return panel();
   if(a==='data')return dataPanel();
   if(a==='help')return help();
@@ -103,7 +103,7 @@ function act(a){
 
 /* ---------- sign in ---------- */
 let pending=null;
-function setUser(email,name,src){me={email:low(email),name:name||'',src};put('pms-user',me);if(pending){const f=pending;pending=null;close();prefill();f()}else panel()}
+function setUser(email,name,src,pic){me={email:low(email),name:name||'',src,pic:pic||''};put('pms-user',me);paintGb();if(pending){const f=pending;pending=null;close();prefill();f()}else panel()}
 function prefill(){try{const TS=TSX(),r=roster.find(x=>x.email===low(me.email));if(TS&&r&&(!TS.name||TS.name==='Fulan bin Fulan'))TS.name=r.name}catch(_){}}
 window.PMS_BEFORE_TRY=f=>{if(me){prefill();f()}else{pending=f;login(true)}};
 window.PMS_SUBMIT=async(T,R)=>{
@@ -122,7 +122,7 @@ function login(fromTry){
     <button class="pb" id="lgo">${E(LL('دخول','Sign in'))}</button>
     <p class="mut">${E(LL('للتجربة السريعة:','Quick trial accounts:'))}</p><div class="chips2">${[['admin@example.com','المشرف العام','Super admin'],['ceo@example.com','المدير التنفيذي','CEO'],['hr@example.com','الموارد البشرية','HR'],['saad@example.com','مدير قسم','Manager'],['fulan@example.com','موظف','Employee']].map(x=>`<button data-e="${x[0]}">${E(LL(x[1],x[2]))}</button>`).join('')}</div>`));
   if(g){
-    const init=()=>{try{google.accounts.id.initialize({client_id:C.GOOGLE_CLIENT_ID,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));if(p.email&&p.email_verified!==false)setUser(p.email,p.name,'google')}catch(_){}}});google.accounts.id.renderButton(document.getElementById('gsi'),{theme:'outline',size:'large',locale:UI()==='ar'?'ar':'en'})}catch(_){}};
+    const init=()=>{try{google.accounts.id.initialize({client_id:C.GOOGLE_CLIENT_ID,hd:C.ALLOWED_DOMAIN||undefined,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));const dom=low(C.ALLOWED_DOMAIN);if(p.email&&p.email_verified!==false&&(!dom||low(p.email).endsWith('@'+dom)))setUser(p.email,p.name,'google',p.picture);else{const g=document.getElementById('gsi');if(g)g.insertAdjacentHTML('afterend',`<p class="warn">${E(LL('يجب الدخول بحساب المعهد','Please sign in with your institute account'))} (@${E(dom)})</p>`)}}catch(_){}}});google.accounts.id.renderButton(document.getElementById('gsi'),{theme:'outline',size:'large',locale:UI()==='ar'?'ar':'en'})}catch(_){}};
     if(window.google&&google.accounts)init();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=init;document.head.appendChild(s)}
   }else{
     const go=()=>{const v=document.getElementById('lem').value;if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))setUser(v,'','trial');else document.getElementById('lem').focus()};

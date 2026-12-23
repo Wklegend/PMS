@@ -318,12 +318,16 @@ function evFig(fg){
   sel.hidden=id!=='reflx';
   {const so=sel.querySelector('select');sel.querySelector('span').textContent=L('اختر مثالاً:','Choose an example:');[['مدرب','Trainer'],['مدير تطوير الأعمال','Business Development Manager'],['موظف عمليات','Operations Officer']].forEach((x,i)=>so.options[i].textContent=L(x[0],x[1]));so.value=rx}
   if(!on)return;
-  if(id==='reflx'){const R=RX[rx];h.innerHTML=`<span class="ftag">SAMPLE · ${R[0].toUpperCase()}</span><div class="rx"><div class="h">Self-Reflection: Achievements, Objectives and Challenges</div>`+R[1].map(x=>`<h5>${esc(x[0])}</h5><p>${x[1]}</p>`).join('')+`</div>`;return}
+  if(id==='reflx'){h.innerHTML=rxHTML(rx);return}
+  h.innerHTML=evHTML();
+}
+function rxHTML(i){const R=RX[i];return `<span class="ftag">SAMPLE · ${R[0].toUpperCase()}</span><div class="rx"><div class="h">Self-Reflection: Achievements, Objectives and Challenges</div>`+R[1].map(x=>`<h5>${esc(x[0])}</h5><p>${x[1]}</p>`).join('')+`</div>`}
+function evHTML(){
   const O=[['Trainee Pass Rate in OSH101 (target ≥ 90%)','15%',[['Results dashboard','92% pass rate across 4 sections, Terms 1 and 2.'],['Final grade sheet','approved by the department head.']]],
    ['Lesson Observation Score (target ≥ 4.5 / 5)','15%',[['Formal observation report','4.8 / 5, signed by the evaluator.'],['Lesson plans folder','all units uploaded before each term.']]],
    ['Trainee Support and Counselling','10%',[['Counselling records log','38 documented sessions with follow-up.'],['Trainee satisfaction survey','4.6 / 5.']]],
    ['Support Creative Projects and Initiatives to the Department','10%',[['Creativity & Innovation Center','CNC machine installed and used for graduation projects, and a 3D printing lab funded.'],['National Sumo Robot Competition','RPI participation approved.']]]];
-  h.innerHTML=`<span class="ftag">SAMPLE · TECHNICAL TRAINER</span><table class="ev"><tr><td class="h" colspan="2">Part – Three: Objectives · Evidence of achievement</td></tr>`+
+  return `<span class="ftag">SAMPLE · TECHNICAL TRAINER</span><table class="ev"><tr><td class="h" colspan="2">Part – Three: Objectives · Evidence of achievement</td></tr>`+
    [0,2].map(r=>'<tr>'+[O[r],O[r+1]].map(o=>`<td><div class="et">${esc(o[0])} <small>(${o[1]})</small></div><ul>${o[2].map(x=>`<li><span class="ek">🔗</span><span class="el">${esc(x[0])}</span>: ${esc(x[1])}</li>`).join('')}</ul></td>`).join('')+'</tr>').join('')+
    `</table><div class="elg"><span class="ek">🔗</span> ${esc(L('رابط دليل تحقيق الهدف (يُرفق بجانب كل هدف)','Link to evidence of achievement (attached next to each objective)'))}</div>`;
 }
@@ -427,10 +431,26 @@ window.openTry=openTry;window.PMSX={TS,L:(a,b)=>L(a,b),ui:()=>ui};
  const pv=document.createElement('div');pv.id='pvw';pv.setAttribute('role','dialog');pv.setAttribute('aria-modal','true');pv.hidden=true;document.body.appendChild(pv);
  const closePv=()=>{pv.hidden=true;document.getElementById('pvBtn').focus()};
  function openPv(){
-   const keep=JSON.stringify(TS);Object.assign(TS,JSON.parse(TS0),SMP);let html='';
-   try{html=formDoc()}finally{const k=JSON.parse(keep);Object.keys(TS).forEach(x=>delete TS[x]);Object.assign(TS,k)}
-   pv.innerHTML=`<div class="box"><div class="bar"><span class="tt">${esc(L('معاينة نموذج تقييم كامل (مثال لمدرب تقني)','Complete appraisal form preview (technical trainer sample)'))}</span><button class="b" id="pvx" aria-label="${esc(L('إغلاق','Close'))}">✕</button></div><div class="doc"><style>${PFCSS}</style>${html}</div></div>`;
-   pv.hidden=false;if(playing)setPlay(false);pv.querySelector('#pvx').onclick=closePv;pv.scrollTop=0;pv.querySelector('#pvx').focus();
+   const im=(n,a)=>`<img class="pvi" src="${ip(n)}" alt="${esc(a)}">`,hx=h=>`<div class="fhtml pvh">${h}</div>`;
+   const SEC=[['الجزء الأول: بيانات الموظف','Part One: Employee details',im('part1','Part One')],
+    ['الجزء الثاني: الكفاءات','Part Two: Competencies',im('part2s','Part Two')],
+    ['الجزء الثالث: الأهداف','Part Three: Objectives',im('part3b','Objectives')+im('obj1','Objective card')],
+    ['أدلة تحقيق الأهداف','Evidence of achievement',hx(evHTML())],
+    ['الجزء الرابع: نسبة الأداء وفئة الأداء','Part Four: Performance rate and band',im('rate2','Performance rate')],
+    ['التأمل الذاتي: مدرب تقني','Self-reflection: Technical trainer',im('refl_t3','Self-reflection')],
+    ['التأمل الذاتي: رئيس قسم التدريب التقني','Self-reflection: Head of Technical Training',im('refl_h3','Self-reflection')],
+    ['التأمل الذاتي: موظف','Self-reflection: Employee',im('refl_e2','Self-reflection')],
+    ['التأمل الذاتي: مدير تطوير الأعمال','Self-reflection: Business Development Manager',hx(rxHTML(1))],
+    ['الجزء الخامس: ملاحظات المقيّم والتطوير المهني','Part Five: Evaluator comments & development',im('part5b','Part Five')],
+    ['الجزء السادس: تعليقات الموظف','Part Six: Employee comments',im('part6b','Part Six')]];
+   const nav=`<div class="pvnav">${SEC.map((x,i)=>`<button data-i="${i}">${esc(L(x[0],x[1]))}</button>`).join('')}</div>`;
+   const html=SEC.map((x,i)=>`<section class="pvs" id="pvs${i}"><h4>${esc(L(x[0],x[1]))}</h4>${x[2]}</section>`).join('');
+   pv.innerHTML=`<div class="box"><div class="bar"><span class="tt">${esc(L('معاينة نموذج تقييم كامل: جميع النماذج الجاهزة','Complete appraisal form preview: all ready samples'))}</span><span class="zm"><button class="b" id="pvzo" aria-label="${esc(L('تصغير','Zoom out'))}">−</button><button class="b zv" id="pvz0" title="${esc(L('الحجم الأصلي','Reset zoom'))}">🔍 100%</button><button class="b" id="pvzi" aria-label="${esc(L('تكبير','Zoom in'))}">+</button></span><button class="b" id="pvx" aria-label="${esc(L('إغلاق','Close'))}">✕</button></div>${nav}<div class="doc" tabindex="0"><div class="zin">${html}</div></div></div>`;
+   pv.hidden=false;if(playing)setPlay(false);pv.querySelector('#pvx').onclick=closePv;
+   let z=1;const zin=pv.querySelector('.zin'),zv=pv.querySelector('#pvz0'),setZ=v=>{z=Math.min(2.5,Math.max(.5,Math.round(v*10)/10));const dc=pv.querySelector('.doc');if(!zin.dataset.w)zin.dataset.w=zin.getBoundingClientRect().width/(z||1);zin.style.width=zin.dataset.w+'px';zin.style.zoom=z;zv.textContent='🔍 '+Math.round(z*100)+'%'};
+   pv.querySelector('#pvzi').onclick=()=>setZ(z+.1);pv.querySelector('#pvzo').onclick=()=>setZ(z-.1);zv.onclick=()=>setZ(1);
+   pv.querySelectorAll('.pvnav button').forEach(b=>b.onclick=()=>{const t=pv.querySelector('#pvs'+b.dataset.i),dc=pv.querySelector('.doc');dc.scrollTo({top:t.offsetTop*z-10,behavior:'smooth'})});
+   pv.querySelector('.doc').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z+(e.deltaY<0?.1:-.1))}},{passive:false});pv.scrollTop=0;pv.querySelector('#pvx').focus();
  }
  document.getElementById('pvBtn').addEventListener('click',openPv);
  pv.addEventListener('click',e=>{if(e.target===pv)closePv();e.stopPropagation()});
@@ -466,7 +486,7 @@ function setLang(l){lang=l;try{localStorage.setItem('pms-lang',l)}catch(e){}
 let cur=0,t=0,playing=true,last=null,held=false,auto=true;
 auto=false;try{auto=localStorage.getItem('pms-auto2')==='1'}catch(e){}
 const modeBtn=document.getElementById('mode');
-function showMode(){modeBtn.textContent=auto?'▶▶':'⏯';const tx=auto?L('تشغيل تلقائي (اضغط للتوقف بعد كل شريحة)','Autoplay (click to pause after each slide)'):L('توقف بعد كل شريحة (اضغط للتشغيل التلقائي)','Pause after each slide (click for autoplay)');modeBtn.dataset.tip=tx;modeBtn.setAttribute('aria-label',tx);modeBtn.setAttribute('aria-pressed',String(!auto))}
+function showMode(){modeBtn.textContent=auto?'▶▶':'⏯';const tx=auto?L('تشغيل تلقائي: مفعّل','Autoplay: on'):L('تشغيل تلقائي','Autoplay');modeBtn.dataset.tip=tx;modeBtn.setAttribute('aria-label',L('تشغيل تلقائي','Autoplay'));modeBtn.setAttribute('aria-pressed',String(auto))}
 modeBtn.addEventListener('click',()=>{auto=!auto;try{localStorage.setItem('pms-auto2',auto?'1':'0')}catch(e){}showMode()});
 const total=order.reduce((a,k)=>a+D[k],0);
 order.forEach((id,n)=>{const k=n&&document.querySelector('#'+id+' .kicker');if(k)k.dataset.n=n});
@@ -522,8 +542,8 @@ function setUI(l,sync){try{paintSnd()}catch(e){}
   document.querySelectorAll('.paper').forEach(p=>p.dataset.hint=L('اضغط للتكبير','Click to enlarge'));
   showMode();
   const pv=document.getElementById('prev'),nx=document.getElementById('next');
-  pv.textContent=L('→ السابق','← Previous');nx.textContent=L('التالي ←','Next →');
-  pv.setAttribute('aria-label',L('المشهد السابق','Previous scene'));nx.setAttribute('aria-label',L('المشهد التالي','Next scene'));delete pv.dataset.tip;delete nx.dataset.tip;
+  pv.textContent=L('→','←');nx.textContent=L('←','→');
+  pv.setAttribute('aria-label',L('المشهد السابق','Previous scene'));nx.setAttribute('aria-label',L('المشهد التالي','Next scene'));pv.dataset.tip=L('الشريحة السابقة','Previous slide');nx.dataset.tip=L('الشريحة التالية','Next slide');{const j=document.getElementById('jump');if(j){j.dataset.tip=L('تنقل سريع إلى شريحة','Quick jump to a slide');j.setAttribute('aria-label',j.dataset.tip);j.removeAttribute('title')}}
   document.getElementById('play').setAttribute('aria-label',L('تشغيل أو إيقاف','Play or pause'));
   {const rb=document.getElementById('replay');rb.textContent='↻';rb.dataset.tip=L('إعادة المشهد','Replay scene');rb.setAttribute('aria-label',rb.dataset.tip)}
   dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',L('المشهد ','Scene ')+(i+1)));
@@ -536,7 +556,7 @@ const fsBtn=document.getElementById('fs');
 let idleT=null;
 {const jb=document.getElementById('jump'),jm=document.getElementById('jm');
  const close=()=>{jm.hidden=true};
- const build=()=>{jb.title=L('انتقال سريع','Quick jump');jm.innerHTML=`<div class="jh">⚡ ${esc(L('انتقال سريع إلى شريحة','Quick jump to a slide'))}</div>`+order.map((id,n)=>{const k=document.querySelector('#'+id+' .kicker');const nm=n?(k?k.textContent.trim():id):L('الغلاف','Cover');return `<button role="menuitem" data-i="${n}" class="${n===cur?'cur':''}"><span class="jn num">${n||'⌂'}</span><span>${esc(nm)}</span></button>`}).join('');
+ const build=()=>{jb.dataset.tip=L('تنقل سريع إلى شريحة','Quick jump to a slide');jm.innerHTML=`<div class="jh">⚡ ${esc(L('انتقال سريع إلى شريحة','Quick jump to a slide'))}</div>`+order.map((id,n)=>{const k=document.querySelector('#'+id+' .kicker');const nm=n?(k?k.textContent.trim():id):L('الغلاف','Cover');return `<button role="menuitem" data-i="${n}" class="${n===cur?'cur':''}"><span class="jn num">${n||'⌂'}</span><span>${esc(nm)}</span></button>`}).join('');
    jm.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();close();go(+b.dataset.i)})};
  jb.addEventListener('click',e=>{e.stopPropagation();if(jm.hidden){build();jm.hidden=false;(jm.querySelector('.cur')||jm.querySelector('button')).focus()}else close()});
  jm.addEventListener('click',e=>e.stopPropagation());

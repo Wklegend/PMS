@@ -31,7 +31,13 @@
 2. إرجاع صفوف الموظفين حسب صلاحية البريد فقط (الكل / الفريق / الشخص نفسه).
 3. حفظ النماذج المرسلة في الشيت وإشعار المدير المباشر.
 
-## تفعيل الدخول بجوجل
-1. أنشئ OAuth Client ID من Google Cloud Console (نوع Web application).
-2. أضف عنوان موقعك في Authorized JavaScript origins.
-3. ضع المعرّف في `GOOGLE_CLIENT_ID` داخل `config.js`.
+## تفعيل الدخول بجوجل (مرة واحدة)
+1. ادخل https://console.cloud.google.com بحسابك في جوجل وأنشئ مشروعاً.
+2. APIs & Services ← OAuth consent screen: اختر External، واكتب اسم التطبيق وبريد الدعم، واختر الصلاحيات email و profile فقط.
+   - في وضع Testing أضف في Test users بريد كل من سيجرّب، أو اضغط Publish app ليدخل أي حساب جوجل.
+3. APIs & Services ← Credentials ← Create credentials ← OAuth client ID ← Web application.
+4. Authorized JavaScript origins: https://wklegend.github.io
+5. انسخ Client ID (ينتهي بـ .apps.googleusercontent.com) وضعه في `GOOGLE_CLIENT_ID` داخل `config.js`، ثم ارفعه إلى المستودع.
+
+بعدها يظهر في شاشة الدخول زر «تسجيل الدخول باستخدام Google»، والضغط عليه يفتح صفحة الدخول الرسمية من جوجل.
+مدير النظام محدد في `SUPER_ADMINS`.
