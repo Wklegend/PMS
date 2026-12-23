@@ -32,3 +32,15 @@ html[dir=ltr] #gm .gh small{direction:ltr}
 #adm .rt td{padding:8px 12px;border-top:1px solid var(--line)}
 #adm .rt tr[hidden]{display:none}
 #gsi{margin:14px 0}
+
+.loginbox{text-align:center;padding:4px 0}
+.arrowhint{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--gold);margin-bottom:10px;font-size:17px}
+.arrowhint .ah{font-size:26px;animation:ahb 1s ease-in-out infinite}
+@keyframes ahb{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+#gsi{display:flex;justify-content:center;min-height:4px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:17px;font-weight:600;padding:11px 22px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin:0 auto;box-shadow:0 1px 3px rgba(20,40,80,.1)}
+.gbtn .gg{font-weight:800;font-size:19px;background:conic-gradient(from -45deg,#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ordiv{display:flex;align-items:center;gap:12px;color:var(--mute);margin:16px 0;font-size:14px}
+.ordiv::before,.ordiv::after{content:'';flex:1;height:1px;background:var(--line)}
+.trialbox{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+@media (prefers-reduced-motion:reduce){.arrowhint .ah{animation:none}}

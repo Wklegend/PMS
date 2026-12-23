@@ -6,6 +6,16 @@ const C=window.PMS_CONFIG||{};
 const LL=(a,e)=>{try{return window.PMSX.L(a,e)}catch(_){return a}};const UI=()=>{try{return window.PMSX.ui()}catch(_){return 'ar'}};const TSX=()=>window.PMSX&&window.PMSX.TS;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const low=s=>String(s||'').trim().toLowerCase();
+const SRV=(C.APPS_SCRIPT_URL&&/^https:\/\//.test(C.APPS_SCRIPT_URL))?C.APPS_SCRIPT_URL:null;
+async function api(action,extra){
+  if(!SRV||!me||!me.token)return null;
+  try{const r=await fetch(SRV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:me.token,action:action},extra||{}))});
+    if(!r.ok)return null;const j=await r.json();return (j&&j.ok)?j:null}catch(_){return null}
+}
+async function serverSync(){ // بعد الدخول: الصلاحية والصفوف من الخادم (الحارس الفعلي)
+  const m=await api('me');if(m){me.srole=m.role;put('pms-user',me)}
+  const s=await api('staff');if(s&&s.rows){roster=s.rows.map(x=>({name:x.name,email:low(x.email),title:x.title,dept:x.dept,mgr:low(x.mgr)}));demo=false}
+}
 const DEMO=[
  ['عبدالله الراشد','ceo@example.com','Chief Executive Officer','الإدارة التنفيذية',''],
  ['نورة السالم','hr@example.com','HR Manager','الموارد البشرية','ceo@example.com'],
@@ -41,6 +51,7 @@ async function loadSheet(){
 const isIn=(list,e)=>(list||[]).map(low).includes(low(e));
 function role(e){
   if(!e)return 'none';
+  if(SRV&&me&&low(e)===low(me.email)&&me.srole)return me.srole;
   if(isIn(C.SUPER_ADMINS,e))return 'super';
   if(isIn(C.ALL_ACCESS,e))return 'all';
   if(roster.some(r=>r.mgr===low(e)))return 'manager';
@@ -54,6 +65,7 @@ function team(e){ // direct and indirect reports
 }
 function visible(){
   const r=role(me&&me.email);
+  if(SRV&&me&&me.srole)return roster; // الخادم أعاد الصفوف المسموح بها فقط
   if(r==='super'||r==='all')return roster;
   if(r==='manager')return team(me.email);
   if(r==='employee')return roster.filter(x=>x.email===low(me.email));
@@ -103,10 +115,20 @@ function act(a){
 
 /* ---------- sign in ---------- */
 let pending=null;
-function setUser(email,name,src,pic){me={email:low(email),name:name||'',src,pic:pic||''};put('pms-user',me);paintGb();if(pending){const f=pending;pending=null;close();prefill();f()}else panel()}
+async function setUser(email,name,src,pic,token){me={email:low(email),name:name||'',src,pic:pic||'',token:token||''};put('pms-user',me);paintGb();
+  if(SRV&&token){try{await serverSync()}catch(_){}}
+  if(pending){const f=pending;pending=null;close();prefill();f()}else panel()}
 function prefill(){try{const TS=TSX(),r=roster.find(x=>x.email===low(me.email));if(TS&&r&&(!TS.name||TS.name==='Fulan bin Fulan'))TS.name=r.name}catch(_){}}
 window.PMS_BEFORE_TRY=f=>{if(me){prefill();f()}else{pending=f;login(true)}};
 window.PMS_SUBMIT=async(T,R)=>{
+  if(SRV&&me&&me.token){
+    const data={name:T.name,email:me.email,total:Math.round(R.T*100)/100,band:R.band[0],
+      core:Math.round(R.A*100)/100,job:Math.round(R.B*100)/100,obj:Math.round(R.C*100)/100,
+      refl:T.refl||'',emp:T.emp||'',ev:T.ev||'',dev:T.dev||''};
+    const res=await api('submit',{data});
+    if(res&&res.saved)return LL('تم إرسال النموذج وحفظه في جوجل شيت.','The form was submitted and saved to Google Sheets.');
+    return LL('تعذّر الحفظ في الخادم. حاول مرة أخرى.','Could not save to the server. Please try again.');
+  }
   const r=me?roster.find(x=>x.email===low(me.email)):null,to=(r&&r.mgr)||C.HELP_EMAIL||'';
   const subs=get('pms-submissions',[]);subs.push({at:new Date().toISOString(),email:me?me.email:'',name:T.name,total:Math.round(R.T*100)/100,band:R.band[0],to});put('pms-submissions',subs);
   const nl='\n',body=['Employee: '+T.name+' <'+(me?me.email:'')+'>','Total: '+(Math.round(R.T*100)/100)+'%  ('+R.band[0]+')','Core: '+(Math.round(R.A*100)/100)+' / '+R.W.c,'Job: '+(Math.round(R.B*100)/100)+' / '+R.W.j,'Objectives: '+(Math.round(R.C*100)/100)+' / '+R.W.o,'','Self-reflection:',T.refl||'','','Employee comments:',T.emp||''].join(nl);
@@ -115,21 +137,27 @@ window.PMS_SUBMIT=async(T,R)=>{
 };
 function login(fromTry){
   const g=!!C.GOOGLE_CLIENT_ID;
+  const chips=[['admin@example.com','المشرف العام','Super admin'],['ceo@example.com','المدير التنفيذي','CEO'],['hr@example.com','الموارد البشرية','HR'],['saad@example.com','مدير قسم','Manager'],['fulan@example.com','موظف','Employee']];
   open(`<h3>🔐 ${E(LL('تسجيل الدخول','Sign in'))}</h3>`+(fromTry?`<p>${E(LL('سجّل الدخول لبدء تعبئة نموذج التقييم.','Sign in to start filling in the appraisal form.'))}</p>`:'')+
-   (g?`<p>${E(LL('سجّل الدخول ببريدك في جوجل.','Sign in with your Google account.'))}</p><div id="gsi"></div>`:
-   `<div class="warn">${E(LL('وضع تجريبي: لم يُضبط تسجيل الدخول بجوجل بعد، فيُكتب البريد دون تحقق. لا تستخدم بيانات حقيقية في هذا الوضع.','Trial mode: Google sign-in is not configured yet, so the email is not verified. Do not use real data in this mode.'))}</div>
-    <label class="af">${E(LL('البريد الإلكتروني','Email'))}<input type="email" id="lem" placeholder="name@example.com" autocomplete="off"></label>
-    <button class="pb" id="lgo">${E(LL('دخول','Sign in'))}</button>
-    <p class="mut">${E(LL('للتجربة السريعة:','Quick trial accounts:'))}</p><div class="chips2">${[['admin@example.com','المشرف العام','Super admin'],['ceo@example.com','المدير التنفيذي','CEO'],['hr@example.com','الموارد البشرية','HR'],['saad@example.com','مدير قسم','Manager'],['fulan@example.com','موظف','Employee']].map(x=>`<button data-e="${x[0]}">${E(LL(x[1],x[2]))}</button>`).join('')}</div>`));
+   `<div class="loginbox">
+      <div class="arrowhint"><span class="ah">👇</span><span>${E(LL('الرجاء تسجيل الدخول بحساب المعهد','Please sign in with your institute account'))}</span></div>
+      <div id="gsi"></div>`+
+      (g?'':`<button class="gbtn" id="gdemo"><span class="gg">G</span>${E(LL('الدخول بحساب المعهد (Google)','Sign in with your institute account (Google)'))}</button>
+       <p class="mut gnote" hidden>${E(LL('سيعمل الدخول بجوجل بعد إضافة معرّف العميل في الإعدادات. استخدم الآن الدخول التجريبي بالأسفل.','Google sign-in works once the client ID is added in settings. For now use the trial sign-in below.'))}</p>`)+
+   `</div>
+    <div class="ordiv"><span>${E(LL('أو','or'))}</span></div>
+    <div class="trialbox">
+      <p class="mut" style="margin:0 0 8px">${E(LL('الدخول التجريبي (دون تحقق — لا تستخدم بيانات حقيقية):','Trial sign-in (no verification — do not use real data):'))}</p>
+      <div class="row2"><input type="email" id="lem" placeholder="name@example.com" autocomplete="off" style="flex:1"><button class="pb sec" id="lgo">${E(LL('دخول تجريبي','Trial'))}</button></div>
+      <div class="chips2" style="margin-top:10px">${chips.map(x=>`<button data-e="${x[0]}">${E(LL(x[1],x[2]))}</button>`).join('')}</div>
+    </div>`);
   if(g){
-    const init=()=>{try{google.accounts.id.initialize({client_id:C.GOOGLE_CLIENT_ID,hd:C.ALLOWED_DOMAIN||undefined,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));const dom=low(C.ALLOWED_DOMAIN);if(p.email&&p.email_verified!==false&&(!dom||low(p.email).endsWith('@'+dom)))setUser(p.email,p.name,'google',p.picture);else{const g=document.getElementById('gsi');if(g)g.insertAdjacentHTML('afterend',`<p class="warn">${E(LL('يجب الدخول بحساب المعهد','Please sign in with your institute account'))} (@${E(dom)})</p>`)}}catch(_){}}});google.accounts.id.renderButton(document.getElementById('gsi'),{theme:'outline',size:'large',locale:UI()==='ar'?'ar':'en'})}catch(_){}};
+    const init=()=>{try{google.accounts.id.initialize({client_id:C.GOOGLE_CLIENT_ID,hd:C.ALLOWED_DOMAIN||undefined,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));const dom=low(C.ALLOWED_DOMAIN);if(p.email&&p.email_verified!==false&&(!dom||low(p.email).endsWith('@'+dom)))setUser(p.email,p.name,'google',p.picture,r.credential);else{const gg=document.getElementById('gsi');if(gg)gg.insertAdjacentHTML('afterend',`<p class="warn">${E(LL('يجب الدخول بحساب المعهد','Please sign in with your institute account'))} (@${E(dom)})</p>`)}}catch(_){}}});google.accounts.id.renderButton(document.getElementById('gsi'),{theme:'outline',size:'large',locale:UI()==='ar'?'ar':'en'})}catch(_){}};
     if(window.google&&google.accounts)init();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=init;document.head.appendChild(s)}
-  }else{
-    const go=()=>{const v=document.getElementById('lem').value;if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))setUser(v,'','trial');else document.getElementById('lem').focus()};
-    document.getElementById('lgo').onclick=go;document.getElementById('lem').onkeydown=e=>{if(e.key==='Enter')go()};
-    body.querySelectorAll('.chips2 button').forEach(b=>b.onclick=()=>setUser(b.dataset.e,'','trial'));
-    setTimeout(()=>{const i=document.getElementById('lem');i&&i.focus()},50);
-  }
+  }else{const gd=document.getElementById('gdemo');if(gd)gd.onclick=()=>{const n=body.querySelector('.gnote');if(n)n.hidden=false}}
+  const go=()=>{const v=document.getElementById('lem').value;if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))setUser(v,'','trial');else document.getElementById('lem').focus()};
+  document.getElementById('lgo').onclick=go;document.getElementById('lem').onkeydown=e=>{if(e.key==='Enter')go()};
+  body.querySelectorAll('.chips2 button').forEach(b=>b.onclick=()=>setUser(b.dataset.e,'','trial'));
 }
 
 /* ---------- panels ---------- */
@@ -140,18 +168,25 @@ function table(rows){
    rows.map(r=>`<tr><td>${E(r.name)}</td><td>${E(r.title)}</td><td>${E(r.dept)}</td><td>${E(r.mgr?nm(r.mgr):'—')}</td><td dir="ltr">${E(r.email)}</td></tr>`).join('')+`</tbody></table></div>`;
 }
 function wireFilter(){const f=body.querySelector('.flt');if(!f)return;f.oninput=()=>{const q=low(f.value);body.querySelectorAll('.rt tbody tr').forEach(tr=>tr.hidden=q&&!low(tr.textContent).includes(q))}}
-function panel(){
+async function panel(){
   if(!me)return login();
+  if(SRV&&me.token){try{await serverSync()}catch(_){}}
   const r=role(me.email),v=visible();
   const ttl={super:['لوحة المشرف: جميع الموظفين','Admin panel: all staff'],all:['جميع الموظفين','All staff'],manager:['فريقي','My team'],employee:['بياناتي','My details'],unknown:['لا توجد صلاحية','No access']}[r];
+  let subs='';
+  if(r==='super'||r==='all'){
+    if(SRV){const sr=await api('submissions');subs=subsTableRows((sr&&sr.rows||[]),true)}
+    else subs=subsTableRows(get('pms-submissions',[]).slice().reverse(),false);
+  }
   open(`<h3>${E(LL(ttl[0],ttl[1]))}</h3><p class="mut">${E(me.email)} · ${E(LL(RN[r][0],RN[r][1]))} · ${v.length} ${E(LL('سجل','records'))}</p>`+
    (demo?`<div class="warn">${E(LL('تعرض اللوحة بيانات تجريبية بأسماء وهمية حتى تُضاف بيانات الموظفين.','Showing fictional demo data until staff data is added.'))}</div>`:'')+
    (r==='unknown'?`<p>${E(LL('بريدك غير موجود في بيانات الموظفين. تواصل مع الموارد البشرية.','Your email is not in the staff list. Contact HR.'))}</p>`:table(v))+
-   ((r==='super'||r==='all')?subsTable():'')+(r==='super'?`<button class="pb sec" id="tod">📥 ${E(LL('تحديث بيانات الموظفين','Update staff data'))}</button>`:''));
+   subs+((r==='super'&&!SRV)?`<button class="pb sec" id="tod">📥 ${E(LL('تحديث بيانات الموظفين','Update staff data'))}</button>`:'')+
+   (r==='super'&&SRV?`<p class="mut">${E(LL('تُدار بيانات الموظفين في ملف جوجل شيت المرتبط بالخادم.','Staff data is managed in the Google Sheet linked to the server.'))}</p>`:''));
   wireFilter();const b=document.getElementById('tod');if(b)b.onclick=dataPanel;
 }
-function subsTable(){const S=get('pms-submissions',[]);if(!S.length)return '';
-  return `<h4>${E(LL('النماذج المرسلة (من هذا المتصفح)','Submitted forms (this browser)'))}</h4><div class="tw"><table class="rt"><thead><tr><th>${E(LL('التاريخ','Date'))}</th><th>${E(LL('الموظف','Employee'))}</th><th>${E(LL('الإجمالي','Total'))}</th><th>${E(LL('الفئة','Band'))}</th><th>${E(LL('أُرسل إلى','Sent to'))}</th></tr></thead><tbody>`+S.slice().reverse().map(x=>`<tr><td dir="ltr">${E(x.at.slice(0,16).replace('T',' '))}</td><td>${E(x.name)}</td><td>${E(x.total)}%</td><td>${E(x.band)}</td><td dir="ltr">${E(x.to)}</td></tr>`).join('')+`</tbody></table></div>`}
+function subsTableRows(S,server){if(!S.length)return '';
+  return `<h4>${E(LL('النماذج المرسلة','Submitted forms'))}${server?'':' '+E(LL('(من هذا المتصفح)','(this browser)'))}</h4><div class="tw"><table class="rt"><thead><tr><th>${E(LL('التاريخ','Date'))}</th><th>${E(LL('الموظف','Employee'))}</th><th>${E(LL('الإجمالي','Total'))}</th><th>${E(LL('الفئة','Band'))}</th><th>${E(LL('البريد','Email'))}</th></tr></thead><tbody>`+S.map(x=>`<tr><td dir="ltr">${E(String(x.at||'').slice(0,16).replace('T',' '))}</td><td>${E(x.name)}</td><td>${E(x.total)}%</td><td>${E(x.band)}</td><td dir="ltr">${E(x.email||x.to||'')}</td></tr>`).join('')+`</tbody></table></div>`}
 function dataPanel(){
   if(role(me&&me.email)!=='super')return panel();
   open(`<h3>📥 ${E(LL('بيانات الموظفين من جوجل شيت','Staff data from Google Sheet'))}</h3>

@@ -414,13 +414,13 @@ function bindTw(){
   const bk=tw.querySelector('#twback');if(bk)bk.onclick=()=>{twView='form';twRender()};
   tw.querySelectorAll('[data-f]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{
     const f=el.dataset.f;TS[f]=el.type==='checkbox'?el.checked:el.value;
-    if(f==='dept'||f==='pos'){if(f==='dept')TS.pos=DEPTS[TS.dept].p[0][0];TS.cls=FAM[lvOf(TS.pos)];TS.job={};TS.core=coreReq(TS.pos).map(r=>[r,r]);twRender()}else refreshTotals();
+    if(f==='dept'||f==='pos'){if(f==='dept')TS.pos=DEPTS[TS.dept].p[0][0];TS.cls=FAM[lvOf(TS.pos)];TS.job={};TS.core=coreReq(TS.pos).map(r=>[r,r]);twRender()}else refreshTotals();saveTS();
   }));
   tw.querySelectorAll('[data-core],[data-job]').forEach(el=>el.addEventListener('change',()=>{
     const c=+el.dataset.c;if(el.dataset.core!==undefined)TS.core[+el.dataset.core][c]=+el.value;else{const k=jobKeys()[+el.dataset.job];TS.job[k][c]=+el.value}
-    const y=tw.scrollTop;twRender();tw.scrollTop=y;
+    const y=tw.scrollTop;twRender();tw.scrollTop=y;saveTS();
   }));
-  tw.querySelectorAll('[data-o]').forEach(el=>el.addEventListener('change',()=>{TS.obj[+el.dataset.o][+el.dataset.c]=el.type==='number'?(+el.value):el.value;const y=tw.scrollTop;twRender();tw.scrollTop=y}));
+  tw.querySelectorAll('[data-o]').forEach(el=>el.addEventListener('change',()=>{TS.obj[+el.dataset.o][+el.dataset.c]=el.type==='number'?(+el.value):el.value;const y=tw.scrollTop;twRender();tw.scrollTop=y;saveTS()}));
 }
 function openTry(){twView='form';try{const d=JSON.parse(localStorage.getItem('pms-draft')||'null');if(d&&d.TS&&!openTry.done){Object.assign(TS,d.TS);TWS=d.TWS||0}}catch(e){}openTry.done=true;twRender();tw.classList.add('on');if(playing)setPlay(false);tw.querySelector('.bdy input')?.focus()}
 window.openTry=openTry;window.PMSX={TS,L:(a,b)=>L(a,b),ui:()=>ui};
